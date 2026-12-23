@@ -35,14 +35,14 @@ export const LocationModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-accent-dark/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#FFFDF7] md:items-center md:bg-accent-dark/45 md:p-4 md:backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label="Choose delivery location"
       onClick={() => setIsLocationOpen(false)}
     >
       <div
-        className="animate-fade-in-up w-full max-w-md overflow-hidden rounded-3xl bg-[#FFFDF5] shadow-2xl"
+        className="animate-fade-in-up flex h-full w-full flex-col overflow-y-auto bg-[#FFFDF7] md:h-auto md:max-w-md md:overflow-hidden md:rounded-3xl md:shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between bg-gradient-to-r from-[#FFD43B] to-[#FFE066] px-5 py-4">
@@ -132,14 +132,14 @@ export const AccountModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-accent-dark/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#FFFDF7] md:items-center md:bg-accent-dark/45 md:p-4 md:backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label="My account"
       onClick={() => setIsAccountOpen(false)}
     >
       <div
-        className="animate-fade-in-up w-full max-w-sm overflow-hidden rounded-3xl bg-[#FFFDF5] shadow-2xl"
+        className="animate-fade-in-up flex h-full w-full flex-col overflow-y-auto bg-[#FFFDF7] md:h-auto md:max-w-sm md:overflow-hidden md:rounded-3xl md:shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between bg-gradient-to-r from-[#FFD43B] to-[#FFE066] px-5 py-4">
@@ -256,14 +256,14 @@ export const QuickViewModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-accent-dark/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#FFFDF7] md:items-center md:bg-accent-dark/45 md:p-4 md:backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label={p.name}
       onClick={() => setQuickViewProduct(null)}
     >
       <div
-        className="animate-fade-in-up relative grid max-h-[90vh] w-full max-w-2xl grid-cols-1 overflow-y-auto rounded-[28px] bg-[#FFFDF7] shadow-2xl md:grid-cols-2 md:overflow-hidden"
+        className="animate-fade-in-up relative grid h-full w-full grid-cols-1 content-start overflow-y-auto bg-[#FFFDF7] md:h-auto md:max-h-[90vh] md:max-w-2xl md:grid-cols-2 md:content-normal md:overflow-hidden md:rounded-[28px] md:shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -321,13 +321,13 @@ export const QuickViewModal: React.FC = () => {
           </div>
 
           <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-            <div className="flex flex-col gap-1">
-              <p className="text-3xl font-extrabold leading-none text-[#29252F]">
+            <div className="flex flex-col gap-1.5">
+              <p className="inline-block w-fit rounded-lg bg-[#FFF3BF] px-2.5 py-1 text-3xl font-extrabold leading-none text-[#29252F]">
                 {formatINR(p.price)}
               </p>
               {p.mrp > p.price && (
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded bg-[#FFF3BF] px-2 py-0.5 text-xs font-semibold text-[#29252F]/75 line-through decoration-[#29252F]/65">
+                  <span className="text-xs font-semibold text-[#29252F]/60 line-through decoration-[#E03131] decoration-[1.75px]">
                     MRP {formatINR(p.mrp)}
                   </span>
                   <span className="text-xs font-bold text-accent">

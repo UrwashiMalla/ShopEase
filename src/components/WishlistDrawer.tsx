@@ -14,14 +14,14 @@ export const WishlistDrawer: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-accent-dark/40 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-[#FFFDF7] md:bg-accent-dark/40 md:backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label="Wishlist"
       onClick={() => setIsWishlistOpen(false)}
     >
       <div
-        className="animate-slide-in-right flex h-full w-full max-w-md flex-col bg-[#FFFDF5] shadow-2xl"
+        className="animate-slide-in-right flex h-full w-full flex-col bg-[#FFFDF7] md:max-w-md md:shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[#FFD43B]/60 bg-gradient-to-r from-[#FFE3E3] via-[#FFF0F6] to-[#FFF3BF] px-5 py-4">
@@ -75,7 +75,7 @@ export const WishlistDrawer: React.FC = () => {
                     <h3 className="line-clamp-2 text-xs font-bold text-[#26332D]">{prod.name}</h3>
                     <p className="text-[11px] text-[#26332D]/60">{prod.unit}</p>
                     <div className="mt-auto flex items-center justify-between pt-2">
-                      <span className="text-sm font-extrabold text-accent-dark">
+                      <span className="rounded bg-[#FFF3BF] px-1.5 py-0.5 text-sm font-extrabold text-[#29252F]">
                         {formatINR(prod.price)}
                       </span>
                       <div className="flex items-center gap-1.5">

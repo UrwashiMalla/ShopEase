@@ -66,14 +66,14 @@ export const CartDrawer: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-accent-dark/40 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-[#FFFDF7] md:bg-accent-dark/40 md:backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label="Shopping cart"
       onClick={handleClose}
     >
       <div
-        className="animate-slide-in-right flex h-full w-full max-w-md flex-col bg-[#FFFDF5] shadow-2xl"
+        className="animate-slide-in-right flex h-full w-full flex-col bg-[#FFFDF7] md:max-w-md md:shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -201,12 +201,12 @@ export const CartDrawer: React.FC = () => {
                         </div>
                         <p className="text-[11px] text-[#26332D]/60">{prod.unit}</p>
                         <div className="mt-auto flex items-center justify-between pt-2">
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="text-sm font-extrabold text-accent-dark">
+                          <div className="flex items-center gap-1.5">
+                            <span className="rounded bg-[#FFF3BF] px-1.5 py-0.5 text-sm font-extrabold text-[#29252F]">
                               {formatINR(prod.price * item.quantity)}
                             </span>
                             {prod.mrp > prod.price && (
-                              <span className="text-[10px] text-[#26332D]/45 line-through">
+                              <span className="text-[10.5px] font-medium text-[#29252F]/60 line-through decoration-[#E03131] decoration-[1.5px]">
                                 {formatINR(prod.mrp * item.quantity)}
                               </span>
                             )}

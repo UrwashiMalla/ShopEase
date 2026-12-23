@@ -135,15 +135,15 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(
             </div>
           )}
 
-          {/* Price + Highlighted MRP + Savings + Purple Add button */}
+          {/* Highlighted Discounted Price + Red-Cut MRP + Savings + Purple Add button */}
           <div className="mt-auto flex flex-col gap-2 pt-2.5 sm:flex-row sm:items-end sm:justify-between sm:pt-3">
-            <div className="flex flex-col gap-0.5 leading-tight">
-              <span className="text-[15px] font-extrabold text-[#29252F] sm:text-[17px]">
+            <div className="flex flex-col gap-1 leading-tight">
+              <span className="inline-block w-fit rounded-md bg-[#FFF3BF] px-1.5 py-0.5 text-[15px] font-extrabold text-[#29252F] sm:text-[17px]">
                 {formatINR(product.price)}
               </span>
               {product.mrp > product.price && (
-                <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
-                  <span className="rounded bg-[#FFF3BF] px-1 py-0.5 text-[9.5px] font-semibold text-[#29252F]/75 line-through decoration-[#29252F]/65 sm:px-1.5 sm:text-[10.5px]">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[10.5px] font-semibold text-[#29252F]/60 line-through decoration-[#E03131] decoration-[1.75px] sm:text-[11px]">
                     {formatINR(product.mrp)}
                   </span>
                   <span className="text-[9.5px] font-bold text-accent sm:text-[10.5px]">
