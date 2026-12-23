@@ -30,7 +30,7 @@ const HeroDeptTile: React.FC<{
     >
       <div
         style={{ backgroundColor: item.pastel }}
-        className="flex h-9 w-9 items-center justify-center rounded-lg p-1 sm:h-11 sm:w-11"
+        className="flex h-8 w-8 items-center justify-center rounded-lg p-1 sm:h-11 sm:w-11"
       >
         {!failed ? (
           <img
@@ -44,7 +44,7 @@ const HeroDeptTile: React.FC<{
             className="h-full w-full rounded-md object-contain"
           />
         ) : (
-          <span className="text-base leading-none sm:text-lg" aria-hidden="true">
+          <span className="text-sm leading-none sm:text-lg" aria-hidden="true">
             {item.emoji}
           </span>
         )}
@@ -54,7 +54,7 @@ const HeroDeptTile: React.FC<{
         {item.name}
       </span>
 
-      <span className="mt-0.5 line-clamp-1 text-[8.5px] font-semibold leading-tight text-accent sm:text-[9.5px]">
+      <span className="mt-0.5 line-clamp-1 text-[8px] font-semibold leading-tight text-accent sm:text-[9.5px]">
         {item.promo}
       </span>
     </button>
@@ -70,40 +70,40 @@ const ExploreSlideContent: React.FC<{
   onSelectDept: (id: string) => void;
 }> = React.memo(({ card, onShopAll, onDeals, onSelectDept }) => {
   return (
-    <div className="relative z-10 grid w-full grid-cols-1 items-center gap-4 px-4 py-5 sm:px-8 sm:py-6 lg:min-h-[410px] lg:grid-cols-12 lg:gap-6 lg:px-12 lg:py-5">
+    <div className="relative z-10 grid w-full grid-cols-1 items-center gap-3 px-3.5 py-3.5 sm:gap-4 sm:px-8 sm:py-6 lg:min-h-[410px] lg:grid-cols-12 lg:gap-6 lg:px-12 lg:py-5">
       {/* Left Copy Column with staggered crossfade */}
       <div className="flex flex-col items-start lg:col-span-6">
-        <div className="morph-text morph-stagger-1 mb-2.5 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#43236F] px-3 py-1 text-[11px] font-extrabold text-[#FFD43B] shadow-sm">
-            <Sparkles className="h-3 w-3" aria-hidden="true" />
+        <div className="morph-text morph-stagger-1 mb-1.5 flex items-center gap-2 sm:mb-2.5">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#43236F] px-2.5 py-0.5 text-[10px] font-extrabold text-[#FFD43B] shadow-sm sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[11px]">
+            <Sparkles className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
             {card.eyebrow}
           </span>
         </div>
 
-        <h1 className="morph-text morph-stagger-2 font-display text-2xl font-bold leading-[1.08] tracking-tight text-[#43236F] sm:text-3xl lg:text-[2.6rem]">
+        <h1 className="morph-text morph-stagger-2 font-display text-[1.45rem] font-bold leading-[1.08] tracking-tight text-[#43236F] sm:text-3xl lg:text-[2.6rem]">
           {card.headline}
         </h1>
 
-        <p className="morph-text morph-stagger-3 mt-2 max-w-lg text-sm font-bold text-[#3A1B66]/90 sm:text-[15px]">
+        <p className="morph-text morph-stagger-3 mt-1 max-w-lg text-xs font-bold text-[#3A1B66]/90 sm:mt-2 sm:text-[15px]">
           {card.subheading}
         </p>
 
-        <p className="morph-text morph-stagger-3 mt-1 max-w-md text-xs font-medium leading-relaxed text-[#29252F]/80 sm:text-[13px]">
+        <p className="morph-text morph-stagger-3 mt-1 hidden max-w-md text-xs font-medium leading-relaxed text-[#29252F]/80 sm:block sm:text-[13px]">
           18 departments — groceries, electronics, fashion, baby care, beauty &amp; home essentials under one roof.
         </p>
 
-        <div className="morph-text morph-stagger-4 mt-4 flex flex-col items-stretch gap-2.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+        <div className="morph-text morph-stagger-4 mt-3 flex w-full flex-row items-center gap-2 sm:mt-5 sm:w-auto sm:flex-wrap sm:gap-3">
           <button
             type="button"
             onClick={onDeals}
-            className="badge-shimmer group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FFD43B] via-[#FFE066] to-[#F59F00] px-6 py-3 text-sm font-extrabold text-[#3A1B66] shadow-xl shadow-[#43236F]/30 ring-2 ring-white/85 transition duration-200 hover:-translate-y-0.5 hover:shadow-2xl hover:brightness-105 active:scale-95 sm:px-7 sm:py-3.5 sm:text-[15px]"
+            className="badge-shimmer group inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#FFD43B] via-[#FFE066] to-[#F59F00] px-3 py-2 text-[11.5px] font-extrabold text-[#3A1B66] shadow-lg shadow-[#43236F]/25 ring-2 ring-white/85 transition duration-200 hover:-translate-y-0.5 hover:shadow-2xl hover:brightness-105 active:scale-95 sm:flex-none sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[15px]"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#43236F] text-[#FFD43B] shadow-sm transition-transform duration-200 group-hover:scale-110">
-              <Zap className="h-3.5 w-3.5 fill-[#FFD43B]" aria-hidden="true" />
+            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#43236F] text-[#FFD43B] shadow-sm transition-transform duration-200 group-hover:scale-110 sm:h-6 sm:w-6">
+              <Zap className="h-2.5 w-2.5 fill-[#FFD43B] sm:h-3.5 sm:w-3.5" aria-hidden="true" />
             </span>
-            <span>{card.secondaryCtaLabel ?? "Today's Super Deals"}</span>
+            <span className="truncate">{card.secondaryCtaLabel ?? "Today's Super Deals"}</span>
             <ArrowRight
-              className="h-4 w-4 text-[#43236F] transition-transform duration-200 group-hover:translate-x-1"
+              className="hidden h-4 w-4 text-[#43236F] transition-transform duration-200 group-hover:translate-x-1 sm:inline"
               aria-hidden="true"
             />
           </button>
@@ -111,25 +111,26 @@ const ExploreSlideContent: React.FC<{
           <button
             type="button"
             onClick={onShopAll}
-            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#43236F]/25 bg-white/95 px-5 py-2.5 text-sm font-extrabold text-[#43236F] shadow-md transition duration-200 hover:-translate-y-0.5 hover:border-[#43236F] hover:bg-white active:scale-95 sm:px-6 sm:py-3"
+            className="inline-flex shrink-0 items-center justify-center gap-1 rounded-full border-2 border-[#43236F]/25 bg-white/95 px-3 py-2 text-[11px] font-extrabold text-[#43236F] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#43236F] hover:bg-white active:scale-95 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
           >
-            {card.ctaLabel}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span className="sm:hidden">Departments</span>
+            <span className="hidden sm:inline">{card.ctaLabel}</span>
+            <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Right Column: Prominent Clean White Explore Departments Card */}
       <div className="morph-media-wrap flex justify-center lg:col-span-6 lg:justify-end">
-        <div className="morph-media w-full max-w-[445px] rounded-2xl border border-white/90 bg-white p-3 shadow-2xl shadow-[#43236F]/22 ring-1 ring-[#43236F]/10 sm:p-3.5">
-          <div className="mb-2 flex items-center justify-between gap-2 px-0.5">
-            <h2 className="font-display text-sm font-bold text-[#29252F] sm:text-base">
+        <div className="morph-media w-full max-w-[445px] rounded-2xl border border-white/90 bg-white p-2.5 shadow-2xl shadow-[#43236F]/22 ring-1 ring-[#43236F]/10 sm:p-3.5">
+          <div className="mb-1.5 flex items-center justify-between gap-2 px-0.5 sm:mb-2">
+            <h2 className="font-display text-[13px] font-bold text-[#29252F] sm:text-base">
               Explore Departments
             </h2>
             <button
               type="button"
               onClick={onShopAll}
-              className="text-[11px] font-bold text-accent hover:text-accent-dark"
+              className="text-[10.5px] font-bold text-accent hover:text-accent-dark sm:text-[11px]"
             >
               View All 18 →
             </button>
@@ -157,16 +158,16 @@ const StandardSlideContent: React.FC<{
   return (
     <div className="relative z-10 flex h-full w-full flex-col justify-between md:grid md:grid-cols-12 md:items-center lg:min-h-[410px]">
       {/* Left Copy Column with Staggered Crossfade */}
-      <div className="flex flex-col items-start justify-center p-5 pb-3 sm:p-8 sm:pb-4 md:col-span-6 md:pb-8 lg:px-12 lg:py-6">
-        <div className="morph-text morph-stagger-1 mb-3 flex flex-wrap items-center gap-2">
+      <div className="flex flex-col items-start justify-center p-4 pb-2 sm:p-8 sm:pb-4 md:col-span-6 md:pb-8 lg:px-12 lg:py-6">
+        <div className="morph-text morph-stagger-1 mb-2 flex flex-wrap items-center gap-1.5 sm:mb-3 sm:gap-2">
           <span
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider shadow-sm ${card.accentPillClass}`}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider shadow-sm sm:px-3 sm:py-1 sm:text-[11px] ${card.accentPillClass}`}
           >
-            <Sparkles className="h-3 w-3" aria-hidden="true" />
+            <Sparkles className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
             {card.eyebrow}
           </span>
           <span
-            className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+            className={`rounded-full px-2 py-0.5 text-[10px] font-bold sm:px-2.5 sm:text-[11px] ${
               card.isDark ? 'bg-white/15 text-white' : 'bg-white/80 text-accent-dark'
             }`}
           >
@@ -175,15 +176,15 @@ const StandardSlideContent: React.FC<{
         </div>
 
         {card.highlightBadge && (
-          <div className="morph-text morph-stagger-2 mb-3">
-            <span className="badge-shimmer inline-flex items-center rounded-2xl bg-gradient-to-r from-[#FFD43B] to-[#FCC419] px-4 py-1.5 font-display text-lg font-bold tracking-wide text-[#241042] shadow-lg shadow-black/25 sm:text-xl">
+          <div className="morph-text morph-stagger-2 mb-2 sm:mb-3">
+            <span className="badge-shimmer inline-flex items-center rounded-xl bg-gradient-to-r from-[#FFD43B] to-[#FCC419] px-3 py-1 font-display text-sm font-bold tracking-wide text-[#241042] shadow-lg shadow-black/25 sm:rounded-2xl sm:px-4 sm:py-1.5 sm:text-xl">
               {card.highlightBadge}
             </span>
           </div>
         )}
 
         <h2
-          className={`morph-text morph-stagger-3 font-display text-2xl font-bold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.6rem] ${
+          className={`morph-text morph-stagger-3 font-display text-[1.45rem] font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-[2.6rem] ${
             card.isDark ? 'text-white' : 'text-accent-dark'
           }`}
         >
@@ -191,30 +192,30 @@ const StandardSlideContent: React.FC<{
         </h2>
 
         <p
-          className={`morph-text morph-stagger-4 mt-3 max-w-md text-sm font-medium leading-relaxed sm:text-base ${
+          className={`morph-text morph-stagger-4 mt-1.5 max-w-md text-xs font-medium leading-relaxed sm:mt-3 sm:text-base ${
             card.isDark ? 'text-white/90' : 'text-[#26332D]/85'
           }`}
         >
           {card.subheading}
         </p>
 
-        <div className="morph-text morph-stagger-5 mt-6">
+        <div className="morph-text morph-stagger-5 mt-3 sm:mt-6">
           <button
             type="button"
             onClick={() => onCtaClick(card)}
-            className={`group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] font-extrabold transition duration-200 hover:-translate-y-0.5 hover:shadow-xl active:scale-95 ${card.ctaClass}`}
+            className={`group inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-extrabold transition duration-200 hover:-translate-y-0.5 hover:shadow-xl active:scale-95 sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[15px] ${card.ctaClass}`}
           >
             <span>{card.ctaLabel}</span>
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#43236F] text-[#FFD43B] transition-transform duration-200 group-hover:translate-x-0.5">
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#43236F] text-[#FFD43B] transition-transform duration-200 group-hover:translate-x-0.5 sm:h-6 sm:w-6">
+              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
             </span>
           </button>
         </div>
       </div>
 
       {/* Right Artwork Column with subtle 3D RotateY & Scale morph */}
-      <div className="morph-media-wrap flex w-full flex-1 items-end justify-center p-4 pt-2 sm:p-6 md:col-span-6 md:h-full md:items-center md:p-6">
-        <div className="morph-media relative aspect-[4/3] w-full max-w-[460px] overflow-hidden rounded-2xl shadow-2xl shadow-black/20 ring-1 ring-white/40 md:aspect-auto md:h-full md:max-h-[340px] md:max-w-none">
+      <div className="morph-media-wrap flex w-full flex-1 items-center justify-center p-3 pt-1.5 sm:p-6 md:col-span-6 md:h-full md:p-6">
+        <div className="morph-media relative aspect-[4/3] max-h-[210px] w-full max-w-[420px] overflow-hidden rounded-2xl shadow-2xl shadow-black/20 ring-1 ring-white/40 sm:max-h-[300px] sm:max-w-[460px] md:aspect-auto md:h-full md:max-h-[340px] md:max-w-none">
           {!imgFailed ? (
             <img
               src={card.image}
@@ -377,7 +378,7 @@ export const PromoCarousel: React.FC = () => {
       onBlur={() => setIsHovered(false)}
       onKeyDown={handleKeyDown}
       tabIndex={0}
-      className="relative overflow-hidden bg-transparent pb-5 pt-3 focus:outline-none sm:pb-6 sm:pt-5 md:bg-[#FFFDF7]"
+      className="relative overflow-hidden bg-transparent pb-3.5 pt-2 focus:outline-none sm:pb-6 sm:pt-5 md:bg-[#FFFDF7]"
     >
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6">
         {/* 3D Morphing Stage */}
