@@ -52,25 +52,8 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Match header polarity to active banner at top of page; revert to original header on scroll
-  const activeSlide = PROMO_CARDS[activePromoIndex];
-  const isDarkBanner = !scrolled && Boolean(activeSlide?.isDark);
-  const isDarkMobile = isDarkBanner;
-
-  // CSS variables used exclusively inside @media (min-width: 768px) for solid flat desktop header tinting
-  const desktopHeaderVars = !scrolled
-    ? ({
-        '--hdr-ann-bg': activeSlide.desktopAnnouncementBg,
-        '--hdr-main-bg': activeSlide.desktopHeaderBg,
-        '--hdr-nav-bg': activeSlide.desktopNavBg,
-        '--hdr-border': activeSlide.desktopBorder,
-      } as React.CSSProperties)
-    : ({
-        '--hdr-ann-bg': 'var(--accent-dark)',
-        '--hdr-main-bg': '#FFFDF7',
-        '--hdr-nav-bg': '#FFFFFF',
-        '--hdr-border': '#EAE6F0',
-      } as React.CSSProperties);
+  // On mobile at top of page: match icon/text polarity to the blended backdrop behind the header
+  const isDarkMobile = !scrolled && Boolean(PROMO_CARDS[activePromoIndex]?.isDark);
 
   const suggestions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -92,16 +75,15 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      style={desktopHeaderVars}
-      className={`fixed left-0 right-0 top-0 z-40 w-full transition-[background-color,box-shadow] duration-300 md:bg-transparent md:shadow-[0_1px_0_rgba(0,0,0,0.06)] ${
+      className={`fixed left-0 right-0 top-0 z-40 w-full transition-[background-color,box-shadow] duration-300 md:bg-white md:shadow-[0_1px_0_#EAE6F0] ${
         scrolled
           ? 'bg-[#FFFDF7]/95 shadow-sm backdrop-blur-md'
           : 'bg-transparent'
       }`}
     >
-      {/* Slim announcement strip (blended at top on mobile, solid banner-matched on desktop, reverts on scroll) */}
+      {/* Slim announcement strip (transparent blended at top on mobile, dark purple when scrolled or tablet/desktop) */}
       <div
-        className={`desktop-hdr-announcement transition-colors duration-500 md:text-white ${
+        className={`transition-colors duration-500 md:bg-accent-dark md:text-white ${
           scrolled
             ? 'bg-accent-dark text-white'
             : isDarkMobile
@@ -127,9 +109,9 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Main header (blended on mobile, solid flat theme color on desktop at top, original warm white on scroll) */}
+      {/* Main header (seamless transparent at top on mobile, crisp warm white when scrolled or tablet/desktop) */}
       <div
-        className={`desktop-hdr-main transition-colors duration-300 ${
+        className={`transition-colors duration-300 md:border-b md:border-[#EAE6F0] md:bg-[#FFFDF7] ${
           scrolled ? 'border-b border-[#EAE6F0] bg-[#FFFDF7]' : 'bg-transparent'
         }`}
       >
@@ -162,7 +144,7 @@ export const Header: React.FC = () => {
                 aria-label="Shop Ease Home"
               >
                 <span className="hidden md:inline-flex">
-                  <Logo onDark={isDarkBanner} />
+                  <Logo />
                 </span>
                 <span className="hidden sm:inline-flex md:hidden">
                   <Logo onDark={isDarkMobile} />
@@ -176,16 +158,14 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsLocationOpen(true)}
-                className={`mt-0.5 hidden items-center gap-1 text-[10.5px] font-medium transition-colors duration-500 sm:flex ${
-                  isDarkBanner
-                    ? 'text-white/90 hover:text-white'
-                    : 'text-[#29252F]/75 hover:text-accent-dark'
+                className={`mt-0.5 hidden items-center gap-1 text-[10.5px] font-medium transition-colors duration-500 sm:flex md:text-[#29252F]/65 md:hover:text-accent ${
+                  isDarkMobile ? 'text-white/90 hover:text-white' : 'text-[#29252F]/75 hover:text-accent-dark'
                 }`}
                 aria-label={`Change delivery location, currently ${location.area}, ${location.city}`}
               >
                 <MapPin
-                  className={`h-3 w-3 shrink-0 transition-colors duration-500 ${
-                    isDarkBanner ? 'text-[#FFD43B]' : 'text-accent-dark'
+                  className={`h-3 w-3 shrink-0 transition-colors duration-500 md:text-accent ${
+                    isDarkMobile ? 'text-[#FFD43B]' : 'text-accent-dark'
                   }`}
                   aria-hidden="true"
                 />
@@ -203,13 +183,7 @@ export const Header: React.FC = () => {
               role="search"
               aria-label="Search products"
             >
-              <div
-                className={`flex items-center overflow-hidden rounded-full border transition-colors duration-500 focus-within:border-accent focus-within:bg-white focus-within:ring-2 focus-within:ring-[#FFD43B]/60 ${
-                  isDarkBanner
-                    ? 'border-white/30 bg-white'
-                    : 'border-[#E6E2EE] bg-[#F4F2F7]'
-                }`}
-              >
+              <div className="flex items-center overflow-hidden rounded-full border border-[#E6E2EE] bg-[#F4F2F7] transition focus-within:border-accent focus-within:bg-white focus-within:ring-2 focus-within:ring-accent/15">
                 <label htmlFor="desktop-search" className="sr-only">
                   Search for groceries, electronics, fashion, baby care and more
                 </label>
@@ -287,15 +261,15 @@ export const Header: React.FC = () => {
               )}
             </form>
 
-            {/* Simple Minimal Right Icons (adaptive on both mobile & desktop at top, original on scroll) */}
+            {/* Simple Minimal Right Icons (adaptive on mobile, unchanged on tablet/desktop) */}
             <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 md:ml-0">
               <button
                 type="button"
                 onClick={() => setIsAccountOpen(true)}
-                className={`inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full transition-colors duration-500 sm:w-auto sm:px-2.5 ${
-                  isDarkBanner
+                className={`inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full transition-colors duration-500 sm:w-auto sm:px-2.5 md:text-[#29252F] md:hover:bg-[#F4F2F7] md:hover:text-accent ${
+                  isDarkMobile
                     ? 'text-white hover:bg-white/15'
-                    : 'text-[#29252F] hover:bg-black/10 md:hover:bg-[#F4F2F7] md:hover:text-accent'
+                    : 'text-[#29252F] hover:bg-black/10'
                 }`}
                 aria-label={user ? `My Account (${user.name})` : 'Login or My Account'}
               >
@@ -308,22 +282,16 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsWishlistOpen(true)}
-                className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-500 ${
-                  isDarkBanner
+                className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-500 md:text-[#29252F] md:hover:bg-[#F4F2F7] md:hover:text-accent ${
+                  isDarkMobile
                     ? 'text-white hover:bg-white/15'
-                    : 'text-[#29252F] hover:bg-black/10 md:hover:bg-[#F4F2F7] md:hover:text-accent'
+                    : 'text-[#29252F] hover:bg-black/10'
                 }`}
                 aria-label={`Open wishlist (${wishlist.length} items)`}
               >
                 <Heart className="h-[19px] w-[19px]" aria-hidden="true" />
                 {wishlist.length > 0 && (
-                  <span
-                    className={`absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-extrabold ${
-                      isDarkBanner
-                        ? 'bg-[#FFD43B] text-[#29252F]'
-                        : 'bg-accent text-white'
-                    }`}
-                  >
+                  <span className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FFD43B] px-1 text-[9px] font-extrabold text-[#29252F] md:bg-accent md:text-white md:ring-2 md:ring-[#FFFDF7]">
                     {wishlist.length}
                   </span>
                 )}
@@ -332,10 +300,10 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
-                className={`relative inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2 transition-colors duration-500 sm:px-2.5 ${
-                  isDarkBanner
+                className={`relative inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2 transition-colors duration-500 sm:px-2.5 md:text-accent-dark md:hover:bg-[#F4F2F7] ${
+                  isDarkMobile
                     ? 'text-white hover:bg-white/15'
-                    : 'text-accent-dark hover:bg-black/10 md:hover:bg-[#F4F2F7]'
+                    : 'text-accent-dark hover:bg-black/10'
                 }`}
                 aria-label={`Open shopping cart (${cartCount} items)`}
               >
@@ -343,16 +311,12 @@ export const Header: React.FC = () => {
                   <ShoppingBag className="h-[19px] w-[19px]" aria-hidden="true" />
                   <span
                     data-testid="cart-badge"
-                    className="absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FFD43B] px-1 text-[9.5px] font-extrabold text-[#29252F] ring-2 ring-white"
+                    className="absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FFD43B] px-1 text-[9.5px] font-extrabold text-[#29252F] ring-2 ring-white md:ring-[#FFFDF7]"
                   >
                     {cartCount}
                   </span>
                 </span>
-                <span
-                  className={`hidden text-xs font-semibold md:inline ${
-                    isDarkBanner ? 'text-white' : 'text-[#29252F]'
-                  }`}
-                >
+                <span className="hidden text-xs font-semibold md:inline md:text-[#29252F]">
                   Cart
                 </span>
               </button>
@@ -410,13 +374,13 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Slim Navigation Bar (matches solid active banner color on desktop at top, original white on scroll) */}
+      {/* Slim Navigation Bar (blends at top on mobile, crisp white when scrolled or tablet/desktop) */}
       <nav
         aria-label="Primary categories"
-        className={`desktop-hdr-nav border-b transition-colors duration-500 ${
+        className={`border-b transition-colors duration-500 md:border-[#EAE6F0] md:bg-white ${
           scrolled
             ? 'border-[#EAE6F0] bg-white'
-            : isDarkBanner
+            : isDarkMobile
               ? 'border-white/15 bg-black/10'
               : 'border-black/5 bg-transparent'
         }`}
@@ -432,12 +396,12 @@ export const Header: React.FC = () => {
                     onClick={() => jumpToSection(item.id)}
                     className={`relative py-2 text-[12.5px] font-semibold transition-colors duration-500 sm:text-[13px] ${
                       isActive
-                        ? isDarkBanner
-                          ? 'text-[#FFD43B] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[#FFD43B]'
-                          : 'text-accent-dark after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[#FFD43B]'
-                        : isDarkBanner
-                          ? 'text-white/90 hover:text-white'
-                          : 'text-[#29252F]/80 hover:text-accent-dark'
+                        ? isDarkMobile
+                          ? 'text-[#FFD43B] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[#FFD43B] md:text-accent'
+                          : 'text-accent-dark after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[#FFD43B] md:text-accent'
+                        : isDarkMobile
+                          ? 'text-white/90 hover:text-white md:text-[#29252F]/80 md:hover:text-accent'
+                          : 'text-[#29252F]/80 hover:text-accent-dark md:hover:text-accent'
                     }`}
                   >
                     {item.label}
