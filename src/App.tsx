@@ -10,6 +10,7 @@ import { DepartmentCollections } from './components/DepartmentCollections';
 import { ProductCatalog } from './components/ProductCatalog';
 import { TrustStrip } from './components/TrustStrip';
 import { Footer } from './components/Footer';
+import { FloatingCartBar } from './components/FloatingCartBar';
 import { ToastContainer } from './components/Toast';
 
 // Code-split drawers & modals so initial bundle stays lightweight
@@ -107,6 +108,7 @@ export function App() {
         </main>
 
         <Footer />
+        <FloatingCartBar />
         <LazyOverlays />
         <ToastContainer />
       </div>

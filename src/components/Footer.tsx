@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
       <div className="h-1.5 w-full bg-[#FFD43B]" />
 
       {/* Full-width spacious footer body */}
-      <div className="w-full px-5 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+      <div className="w-full px-5 pb-24 pt-14 sm:px-10 sm:pb-24 sm:pt-16 lg:px-14 lg:pt-20">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-12">
           {/* Brand Column (wider on desktop) */}
           <div className="lg:col-span-2">

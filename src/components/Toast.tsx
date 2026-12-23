@@ -3,15 +3,19 @@ import { CheckCircle2, Info, X } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 
 export const ToastContainer: React.FC = () => {
-  const { toasts, dismissToast } = useShop();
+  const { toasts, dismissToast, cartCount, isCartOpen } = useShop();
 
   if (toasts.length === 0) return null;
+
+  const shiftUpForCartBar = cartCount > 0 && !isCartOpen;
 
   return (
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none fixed bottom-4 left-1/2 z-[60] flex w-full max-w-sm -translate-x-1/2 flex-col gap-2 px-4 sm:bottom-6 sm:left-auto sm:right-6 sm:translate-x-0 sm:px-0"
+      className={`pointer-events-none fixed left-1/2 z-[60] flex w-full max-w-sm -translate-x-1/2 flex-col gap-2 px-4 sm:bottom-6 sm:left-auto sm:right-6 sm:translate-x-0 sm:px-0 ${
+        shiftUpForCartBar ? 'bottom-22' : 'bottom-4'
+      }`}
     >
       {toasts.map((toast) => (
         <div
