@@ -52,8 +52,17 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // On mobile at top of page: match icon/text polarity to the blended backdrop behind the header
-  const isDarkMobile = !scrolled && Boolean(PROMO_CARDS[activePromoIndex]?.isDark);
+  // Mobile blended backdrops all use light/faded gradients so each banner pops;
+  // keep dark/purple header text and icons for crisp readability.
+  const activeSlide = PROMO_CARDS[activePromoIndex];
+  const isDarkMobile = false;
+
+  // Scoped desktop CSS vars: only changes minimal purple accents (top bar, logo, search btn, icons)
+  // while keeping the warm-white header and white nav bar backgrounds unchanged.
+  const accentVars = {
+    '--hdr-accent': scrolled ? '#7040B5' : activeSlide.headerAccent,
+    '--hdr-accent-dark': scrolled ? '#43236F' : activeSlide.headerAccentDark,
+  } as React.CSSProperties;
 
   const suggestions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -75,7 +84,8 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-40 w-full transition-[background-color,box-shadow] duration-300 md:bg-white md:shadow-[0_1px_0_#EAE6F0] ${
+      style={accentVars}
+      className={`desktop-accent-sync fixed left-0 right-0 top-0 z-40 w-full transition-[background-color,box-shadow] duration-300 md:bg-white md:shadow-[0_1px_0_#EAE6F0] ${
         scrolled
           ? 'bg-[#FFFDF7]/95 shadow-sm backdrop-blur-md'
           : 'bg-transparent'

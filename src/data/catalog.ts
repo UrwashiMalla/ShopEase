@@ -19,6 +19,8 @@ export interface PromoCard {
   targetSection?: NavSection;
   gradientClass: string;
   mobileBackdropGradient: string;
+  headerAccent: string;
+  headerAccentDark: string;
   cardStyle:
     | 'explore'
     | 'christmas'
@@ -275,7 +277,9 @@ export const PROMO_CARDS: PromoCard[] = [
     gradientClass:
       'bg-[radial-gradient(circle_at_30%_35%,rgba(255,249,196,0.75)_0%,transparent_52%),radial-gradient(circle_at_90%_90%,rgba(217,119,6,0.28)_0%,transparent_50%),linear-gradient(135deg,#F2B705_0%,#FFD43B_42%,#FFE066_68%,#E8A317_100%)]',
     mobileBackdropGradient:
-      'linear-gradient(180deg, #FFE047 0%, #FFD43B 32%, #FFE896 72%, #FFFDF7 100%)',
+      'linear-gradient(180deg, #FFF0A6 0%, #FFF6CC 38%, #FFFAE6 74%, #FFFDF7 100%)',
+    headerAccent: '#7040B5',
+    headerAccentDark: '#43236F',
     cardStyle: 'explore',
     image: './images/promo-intro.webp',
     imageAlt: 'Shop Ease yellow and purple shopping bags with multi-category products',
@@ -298,7 +302,9 @@ export const PROMO_CARDS: PromoCard[] = [
     gradientClass:
       'bg-[radial-gradient(circle_at_82%_20%,rgba(255,212,59,0.28)_0%,transparent_45%),radial-gradient(circle_at_15%_85%,rgba(244,164,174,0.38)_0%,transparent_50%),linear-gradient(135deg,#4A0E1B_0%,#9B1C2E_48%,#D96B78_100%)]',
     mobileBackdropGradient:
-      'linear-gradient(180deg, #4A0E1B 0%, #8A1B2C 34%, #E8A5AE 76%, #FFFDF7 100%)',
+      'linear-gradient(180deg, #F7D1D6 0%, #FBE2E5 38%, #FDF2F3 74%, #FFFDF7 100%)',
+    headerAccent: '#9B1C2E',
+    headerAccentDark: '#5C1120',
     cardStyle: 'christmas',
     image: './images/promo-christmas.webp',
     imageAlt: 'Christmas plum cake, mini decorated tree, festive gifts and ornaments',
@@ -320,7 +326,9 @@ export const PROMO_CARDS: PromoCard[] = [
     gradientClass:
       'bg-[radial-gradient(circle_at_80%_22%,rgba(167,139,250,0.35)_0%,transparent_46%),radial-gradient(circle_at_18%_82%,rgba(99,102,241,0.32)_0%,transparent_50%),linear-gradient(135deg,#240F47_0%,#5B24A8_50%,#3B348F_100%)]',
     mobileBackdropGradient:
-      'linear-gradient(180deg, #240F47 0%, #5B24A8 34%, #C5B3EE 76%, #FFFDF7 100%)',
+      'linear-gradient(180deg, #E2D6F7 0%, #ECE4FA 38%, #F6F2FC 74%, #FFFDF7 100%)',
+    headerAccent: '#6D28D9',
+    headerAccentDark: '#3B1A7A',
     cardStyle: 'electronics',
     image: './images/promo-electronics.webp',
     imageAlt: 'Wireless headphones, smartphone, sleek laptop and smartwatch floating on a deep royal purple violet gradient',
@@ -342,7 +350,9 @@ export const PROMO_CARDS: PromoCard[] = [
     gradientClass:
       'bg-[radial-gradient(circle_at_78%_22%,rgba(245,208,118,0.32)_0%,transparent_45%),radial-gradient(circle_at_20%_82%,rgba(212,175,55,0.22)_0%,transparent_50%),linear-gradient(135deg,#181036_0%,#142347_52%,#6F5624_100%)]',
     mobileBackdropGradient:
-      'linear-gradient(180deg, #181036 0%, #1C2E52 34%, #D9C38A 76%, #FFFDF7 100%)',
+      'linear-gradient(180deg, #D8DEEE 0%, #E8E6E1 38%, #F6EFE0 74%, #FFFDF7 100%)',
+    headerAccent: '#2B3A67',
+    headerAccentDark: '#181E40',
     cardStyle: 'newyear',
     image: './images/promo-newyear.webp',
     imageAlt: 'Midnight purple, navy and champagne gold New Year gift boxes with glowing fireworks',
@@ -364,7 +374,9 @@ export const PROMO_CARDS: PromoCard[] = [
     gradientClass:
       'bg-[radial-gradient(circle_at_82%_20%,rgba(190,242,100,0.36)_0%,transparent_46%),radial-gradient(circle_at_15%_82%,rgba(220,252,231,0.3)_0%,transparent_50%),linear-gradient(135deg,#14532D_0%,#257A4A_50%,#65A30D_100%)]',
     mobileBackdropGradient:
-      'linear-gradient(180deg, #14532D 0%, #257A4A 34%, #BBE8C4 76%, #FFFDF7 100%)',
+      'linear-gradient(180deg, #CBEBD4 0%, #E0F3E3 38%, #F1F9F1 74%, #FFFDF7 100%)',
+    headerAccent: '#257A4A',
+    headerAccentDark: '#14532D',
     cardStyle: 'groceries',
     image: './images/promo-groceries.webp',
     imageAlt: 'Fresh woven basket filled with avocados, berries, oranges, milk bottle and croissants',
@@ -386,7 +398,9 @@ export const PROMO_CARDS: PromoCard[] = [
     gradientClass:
       'bg-[radial-gradient(circle_at_82%_22%,rgba(255,214,231,0.52)_0%,transparent_48%),radial-gradient(circle_at_15%_82%,rgba(255,212,59,0.18)_0%,transparent_50%),linear-gradient(135deg,#7A1D4B_0%,#9D2D67_45%,#E596B6_100%)]',
     mobileBackdropGradient:
-      'linear-gradient(180deg, #7A1D4B 0%, #A83E73 34%, #F2BDD4 76%, #FFFDF7 100%)',
+      'linear-gradient(180deg, #F7CEE0 0%, #FAE1EC 38%, #FDF0F6 74%, #FFFDF7 100%)',
+    headerAccent: '#9D2D67',
+    headerAccentDark: '#6B1944',
     cardStyle: 'fashion',
     image: u('1483985988355-763728e1935b', 720, 480),
     imageAlt: 'Stylish modern fashion collection on a deep rose plum soft pink gradient',
@@ -408,7 +422,9 @@ export const PROMO_CARDS: PromoCard[] = [
     gradientClass:
       'bg-[radial-gradient(circle_at_82%_20%,rgba(255,212,59,0.26)_0%,transparent_45%),radial-gradient(circle_at_18%_82%,rgba(194,112,62,0.38)_0%,transparent_52%),linear-gradient(135deg,#0D4B59_0%,#1D6670_48%,#A85C32_100%)]',
     mobileBackdropGradient:
-      'linear-gradient(180deg, #0D4B59 0%, #2B6D70 34%, #DEC2AD 76%, #FFFDF7 100%)',
+      'linear-gradient(180deg, #C8E6EA 0%, #DCECE9 36%, #F6E9E0 74%, #FFFDF7 100%)',
+    headerAccent: '#1D6670',
+    headerAccentDark: '#0D4B59',
     cardStyle: 'appliances',
     image: u('1585515320310-259814833e62', 720, 480),
     imageAlt: 'Modern kitchen and home appliances on a deep teal and warm copper gradient',
